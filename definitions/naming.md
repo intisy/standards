@@ -6,8 +6,9 @@ check:
 # naming
 
 A repo's name satisfies the `naming` its org declares to naula. The word lists (abbreviations, retired names, role
-words, shared names) are data in the top org's declaration, which every org below it inherits. They are never copied
-here.
+words, shared names) belong in the top org's declaration, which every org below it inherits. They are never copied
+here. Until that declaration states them, naula enforces none of them; the lists to declare are in `intisy/docs`
+`specs/2026-11-25-naula-design.md` section 8.2.
 
 ## The two kinds of name
 
@@ -16,7 +17,14 @@ here.
 | **Coined** | A family or an application: `spisor`, `forebay`, `weivel` | Opaque, chosen by him, per `intisy/docs` `NAME-PREFERENCES.md`. An agent may propose, never decide |
 | **Descriptive** | Everything else | Built by the rules below, so nobody has to choose |
 
-## Descriptive names with a form of their own
+## Descriptive names
+
+A repo is named `<subject>-<role>`, lowercase with hyphens, subject first and role last: `anthropic-translator`. A bare
+role word (`library`, `host`, `docs`) belongs to `shared`; an application's own is `<application>-<role>`, such as
+`forebay-library`. An application with an org of its own may give its repos role-only names, since the org already says
+whose they are (his ruling 2026-11-29, humno first). Inside its code the application's name still applies.
+
+These groups have a form of their own:
 
 | Group | Form | Example |
 |---|---|---|
@@ -29,9 +37,12 @@ here.
 
 ## The forms a name takes
 
+A repo's import name (`importName` in its `repo.json`, or its `name` where that is left out) is also its plugin id,
+library id, bundle id and Gradle root project, unchanged. A rename of the repo does not change them.
+
 | Thing | Form | Example |
 |---|---|---|
-| npm package | `@<application or spisor>/<repo>` | `@spisor/host` |
+| npm package | `@<application or spisor>/<import name>` | `@spisor/host` |
 | Program | `spisor-<noun>`, or `<application>-<noun>` | `spisor-host`, `spisor-boot` |
 | Short command | the application's choice | |
 | C symbol | library name with underscores, then the function | `forebay_library_release` |
@@ -44,7 +55,8 @@ Inside code, each language keeps its own convention, with no abbreviations.
 ## What the check leaves open
 
 naula judges a repo's name against the org's lists. Whether a name is coined or descriptive, the three forms above that
-have no role word, a vendor's name in `shared`, the table of forms and the names inside code are held by review alone.
+have no role word, a vendor's name in `shared`, the ids that repeat the import name, the table of forms and the names
+inside code are held by review alone.
 
 ## Grounds
 

@@ -6,6 +6,8 @@ task: ORG-26
 
 1. **A repo's path is `<family>/<repo>` or `<family>/<project>/<repo>`.** A folder's children are all repos or all
    projects, never mixed. Beside them stand only `docs`, `archive` and what naula keeps there for itself.
+   A repo here is a git repository not inside another one; submodules and `siblings/` checkouts belong to the repo
+   holding them.
 2. **A family exists when projects share code or an identity.** It is added rarely.
 3. **A project is what ships or changes together.** It is never a language, a kind or a state.
 4. **No living file holds the root path.** Living docs use root-relative paths such as `spisor/docs/RULES.md`. Code,
@@ -20,7 +22,8 @@ task: ORG-26
 - **Rules 1 to 5.** His words 2026-11-09: "i have tried this many times already and it never worked out properly. this
   should be the final sweep". Each earlier scheme put a changing fact (a language, a kind, an owner) into the folder
   path, so each change meant moving folders or leaving the tree wrong, and nothing detected a repo in the wrong place.
-  The path therefore holds only what almost never changes.
+  The path therefore holds only what almost never changes. The one state in a path is `archive`, deliberately: it
+  happens once per repo, one way, and keeps the working list readable.
 - **Rule 4.** The root folder can be renamed. Measured 2026-11-09, 557 tracked files named it.
 - **Rule 5.** His words 2026-11-09: "i should be able to just take a look at the docs and know what the purpose of lets
   say the forebay/contracts or session-host is supposed to be instead of just guessing, looking at the code or asking".
