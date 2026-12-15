@@ -1,0 +1,13 @@
+name: Test
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    uses: naula/workflows/.github/workflows/test.yml@a7f8126b09bf20fda2f581f1fe9e497bebeed660
+    with:
+      toolchains: none
+      standards-registry: true
