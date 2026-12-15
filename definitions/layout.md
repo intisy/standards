@@ -8,7 +8,8 @@ task: ORG-26
    projects, never mixed. Beside them stand only `docs`, `archive` and what naula keeps there for itself.
    A repo here is a git repository not inside another one; submodules and `siblings/` checkouts belong to the repo
    holding them.
-2. **A family exists when projects share code or an identity.** It is added rarely.
+2. **A family exists when projects share code or an identity.** It is added rarely; a new application never adds
+   one.
 3. **A project is what ships or changes together.** It is never a language, a kind or a state.
 4. **No living file holds the root path.** Living docs use root-relative paths such as `spisor/docs/RULES.md`. Code,
    scripts and tests derive paths from their own location. Records stay as written, and archived repos are not bound.

@@ -38,7 +38,8 @@ These groups have a form of their own:
 ## The forms a name takes
 
 A repo's import name (`importName` in its `repo.json`, or its `name` where that is left out) is also its plugin id,
-library id, bundle id and Gradle root project, unchanged. A rename of the repo does not change them.
+library id, bundle id and Gradle root project, unchanged. A rename of the repo does not change them. An archived repo
+is not renamed.
 
 | Thing | Form | Example |
 |---|---|---|
