@@ -4,5 +4,21 @@
   "description": "The standards every project here follows, one definition each, with the check that holds it.",
   "topics": [
     "standards"
+  ],
+  "standards": [
+    { "name": "versions", "version": 1, "oldest": 1, "required": true },
+    { "name": "git", "version": 1, "oldest": 1, "required": true },
+    { "name": "docs", "version": 1, "oldest": 1 },
+    { "name": "naming", "version": 1, "oldest": 1, "required": true },
+    { "name": "layout", "version": 1, "oldest": 1 },
+    { "name": "workflows", "version": 1, "oldest": 1 },
+    { "name": "readmes", "version": 1, "oldest": 1 },
+    { "name": "gitignore", "version": 1, "oldest": 1, "required": true },
+    { "name": "pins", "version": 1, "oldest": 1 },
+    { "name": "tokens", "version": 1, "oldest": 1 },
+    { "name": "builds", "version": 1, "oldest": 1 },
+    { "name": "downloads", "version": 1, "oldest": 1 },
+    { "name": "plugins", "version": 1, "oldest": 1 },
+    { "name": "releases", "version": 1, "oldest": 1 }
   ]
 }
