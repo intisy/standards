@@ -1,0 +1,8 @@
+{
+  "format": 3,
+  "name": "standards",
+  "description": "The standards every project here follows, one definition each, with the check that holds it.",
+  "topics": [
+    "standards"
+  ]
+}
