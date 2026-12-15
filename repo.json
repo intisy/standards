@@ -20,5 +20,17 @@
     { "name": "downloads", "version": 1, "oldest": 1 },
     { "name": "plugins", "version": 1, "oldest": 1 },
     { "name": "releases", "version": 1, "oldest": 1 }
+  ],
+  "implements": [
+    {
+      "id": "git:db22cf016187d41a7d0d0849c3f029b4f5151700",
+      "at": ["github:1497760831"],
+      "standards": [
+        { "name": "versions", "version": 1 },
+        { "name": "git", "version": 1 },
+        { "name": "naming", "version": 1 },
+        { "name": "gitignore", "version": 1 }
+      ]
+    }
   ]
 }

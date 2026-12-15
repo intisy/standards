@@ -14,18 +14,15 @@ The members of `repo.json` named here are naula's, defined in its `docs/standard
 Raise `version` with every change a repo must follow, an addition included, and never for a change of wording. Raise
 `oldest` once every repo has moved, and name the task that moved them.
 
-## When this repo implements itself
+## A change carries two halves
 
-This repo does not implement its own standards yet (ORG-26). Once its `implements` names its own id, every change to a
-standard carries two halves in one push: the entry in `standards` and this repo's own item of it.
+This repo implements its own required standards, so its `implements` names its own id. Every change to one of them
+carries two halves in one push: the entry in `standards` and this repo's own item of it.
 
 - **Raise**: raise `version` in both. The entry raised alone is refused on the working branch as `standard-behind`.
 - **Add**: add the entry and the item. A `required` entry without its item is refused there as `standard-missing`.
 - **Retire**: set `retired` on the entry and delete the item. The entry itself is deleted in a later push, since only an
   entry already retired may go.
-
-This needs a naula that judges a repo's own item against the change carrying it. `naula/workflows` must pin one before
-`implements` is written here: an older one judges the item against the tip already pushed and refuses the raise.
 
 ## Require one
 
