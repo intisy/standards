@@ -5,7 +5,8 @@ why, and which check holds it. A standard is a property of a repo that can be re
 `repo.json`, its CI or its history.
 
 `repo.json` names each standard with its version. A repo that follows one says so in its own `repo.json`, and
-`naula check` refuses it once it falls behind. The shared CI runs the check each definition names.
+`naula check` refuses it once it falls behind. No CI job reads the definitions yet (ORG-26): a check one names runs only
+where a repo's own workflows already call that tool.
 
 ## What this is not
 
