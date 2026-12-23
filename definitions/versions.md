@@ -20,6 +20,8 @@ reusable workflow's inputs.
 
 A standard and its implementations declare their versions in `repo.json`, in the format naula's `docs/standards.md`
 defines. Raising `oldest` closes the migration window, and the change names the task that migrated the implementations.
+How long the window stays open follows the number of users: a standard nobody outside its own projects uses has none,
+so `oldest` rises with the version and everything moves in one change.
 
 A consumer that has not migrated keeps working on a pinned older version until it does. The pin is temporary and names
 the task that ends it.
@@ -47,7 +49,9 @@ caller's pin; ORG-11 carries them.
 
 ## Grounds
 
-- His ruling 2026-12-04: one version standard for every project, not only weivel's, with time to migrate.
+- His ruling 2026-12-04: one version standard for every project, not only weivel's, with time to migrate. How much time,
+  2026-12-23: "Depends on scale and how many users. e.g. allowing for migration now makes no sense as there are no
+  users".
 - His words 2026-12-05: "have we implemented or planned a version system of daukle implementations once the standard
   gets updated? if not the versioning standard has clearly failed in its job". He then ruled that every implementation
   declares its version, with no default (spisor `DECISIONS.md` rev 344). He approved the design on 2026-12-06 (rev 345).
