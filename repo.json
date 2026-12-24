@@ -19,7 +19,8 @@
     { "name": "builds", "version": 1, "oldest": 1 },
     { "name": "downloads", "version": 1, "oldest": 1 },
     { "name": "plugins", "version": 1, "oldest": 1 },
-    { "name": "releases", "version": 1, "oldest": 1 }
+    { "name": "releases", "version": 1, "oldest": 1 },
+    { "name": "neutral-core", "version": 1, "oldest": 1 }
   ],
   "implements": [
     {

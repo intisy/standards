@@ -16,3 +16,4 @@ One line per standard. Its version is in `repo.json`.
 - [downloads.md](downloads.md) - every download uses one audited library
 - [plugins.md](plugins.md) - every plugin system is weivel's
 - [releases.md](releases.md) - a release is signed, and an install verifies it
+- [neutral-core.md](neutral-core.md) - a core repo holds nothing of one company, application, format or plugin above it
