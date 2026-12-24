@@ -1,7 +1,7 @@
 ---
 check:
   - tool: neutral-core
-    findings: ["its path holds", "names, and are recorded", "offers, and nothing says who uses it", "was raised", "stands on its own layer", "its promotion does not wait"]
+    findings: ["more than on main", "is offered anew, and nothing says who uses it", "stands on its own layer", "cannot be read", "holds a NUL byte"]
 ---
 # neutral-core
 
@@ -9,23 +9,29 @@ check:
 them uses, even when its name comes in as data.** Such code belongs to the plugin or loader it serves; what two
 unrelated ones need may move down. Tests and examples use invented names.
 
-It binds the core repos alone: those marked `core` in `layers.txt`. That list and the list of names, `names.txt`, stand
-in `intisy/workflows` under `.github/actions/neutral-core`, beside the check, and are never copied into a core repo.
+It binds the core repos alone: those marked `core` in `layers.txt`. That list, the names and the answers stand in
+`intisy/workflows` under `.github/actions/neutral-core`, beside the check, and are never copied into a core repo.
 
 ## What the check refuses
 
-- a name of the list anywhere in the tree, beyond what the repo's `neutral-core.txt` records; that record only shrinks
-- a function in a public header, or a member read from a loader's declaration, that is new and has no `used` line
-  naming two users that share nothing
+Every change is compared with the repo's own `main`.
+
+- one more of any listed name than `main` holds, wherever in the tree, paths and tests included. So a file may be moved
+  or split, and a name that left `main` does not come back
+- a function in a public header, or a member read from a loader's declaration, that `main` does not offer and for which
+  `answers.txt` names no two users. Each is a file that names it, in two repos that serve different things
 - a dependency in `repo.json` on a repo of a layer above, or on one in no layer
-- a promotion to `main` that does not wait for the check
+- a changed file it cannot read, or a source with a NUL byte
+
+A daily run judges `development` and `main` of every core repo by the outcome, whatever the repo's own workflows say.
 
 ## What the check leaves open
 
-It cannot tell whether two named users are real or related, and it does not see behaviour of one user inside a function
-that exists already, in a new field of a struct, or in a repo with no C header; a name missing from the list; or a name
-put together at run time. So a review of a change to a core repo answers these three in writing, under the heading
-`Neutral core`, and a change whose review lacks them does not land:
+It is there for haste, not for a forger. It cannot tell whether the two users really need the thing. It does not see
+behaviour of one user inside a function that exists already, in a new field of a struct, in a member read outside the
+listed files, or in a repo whose headers `layers.txt` does not list; nor a name missing from the list or put together
+at run time. So a review of a change to a core repo answers these three in writing, under the heading `Neutral core`,
+and a change whose review lacks them does not land:
 
 1. **Who else uses each thing this adds or widens?** Name a second user that shares nothing with the first, or say
    "none", and then it moves to the one it serves.
