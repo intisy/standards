@@ -44,8 +44,9 @@ A reusable workflow is a standard. Its callers pin it by commit SHA, never a bra
 
 ## What the check leaves open
 
-naula judges the declarations in `repo.json`. Nothing yet judges a release's number, a loader's behaviour or a workflow
-caller's pin; ORG-11 carries them.
+naula judges the declarations in `repo.json`. A program that changed and kept the number of its last release is refused
+by `released-numbers` of intisy/workflows, in the repos that call it. Nothing yet judges whether a number rose by enough,
+a loader's behaviour or a workflow caller's pin; ORG-11 carries them.
 
 ## Grounds
 
