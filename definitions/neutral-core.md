@@ -21,7 +21,8 @@ Every change is compared with the repo's own `main`.
 - a function or an operation in a public header, a contract, operation, member or entry in a text of contracts
   (`.contracts`) whatever language the library is written in, a contract in `library.json`, or a member read from a
   loader's declaration, that `main` does not offer and for which `answers.txt` names no two users. Each is a file that
-  names it, in two repos that serve different things. A new contract is answered once for everything in it
+  names it, in two repos that serve different things. A new contract is answered once for everything in it, a new table
+  once for all its operations
 - a dependency in `repo.json` on a repo of a layer above, or on one in no layer
 - a changed file it cannot read, or a source with a NUL byte
 
@@ -29,10 +30,17 @@ A daily run judges `development` and `main` of every core repo by the outcome, w
 
 ## What the check leaves open
 
-It is there for haste, not for a forger. It cannot tell whether the two users really need the thing. It does not see
-behaviour of one user inside a function that exists already, in a new field of a struct in a C header whose contract
-is not a text yet, in a member read outside the listed files, or in a repo whose headers `layers.txt` does not list; nor a name missing from the list or put together
-at run time. So a review of a change to a core repo answers these three in writing, under the heading `Neutral core`,
+It is there for haste, not for a forger. It cannot tell whether the two users really need the thing, and it does not see
+
+- behaviour of one user inside a function that exists already, or a new parameter of a known operation
+- a new field of a struct or a new entry of an enum in a C header, while no text of contracts in the repo describes it, nor
+  the structs and enums the first text of a known contract brings
+- a text that is written while building and not committed, or a table that is said to be copied from a contract no core
+  repo knows
+- a member read outside the listed files, or a repo whose headers `layers.txt` does not list
+- a name missing from the list or put together at run time
+
+So a review of a change to a core repo answers these three in writing, under the heading `Neutral core`,
 and a change whose review lacks them does not land:
 
 1. **Who else uses each thing this adds or widens?** Name a second user that shares nothing with the first, or say
