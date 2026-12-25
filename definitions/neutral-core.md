@@ -35,7 +35,9 @@ It is there for haste, not for a forger. It cannot tell whether the two users re
 - behaviour of one user inside a function that exists already, or a new parameter of a known operation
 - a new field of a struct or a new entry of an enum in a C header, while no text of contracts in the repo describes it, nor
   the structs and enums the first text of a known contract brings
-- a text that is written while building and not committed, or one that begins with a byte order mark
+- a text that is written while building and not committed, one that begins with a byte order mark, or what
+  follows a NUL byte in one whose name does not end with `.contracts`
+- a table some contract takes from another, where `library.json` states a `description` before the id it belongs to
 - a table that is said to be copied from a contract the repo does not know, or one in a C header that some contract now
   takes for its own
 - a member read outside the listed files, or a repo whose headers `layers.txt` does not list
